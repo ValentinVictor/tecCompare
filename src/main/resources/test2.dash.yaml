@@ -1,0 +1,19 @@
+datasets:
+  - uuid: testdataset
+    content: >-
+      [
+        ["William", "2018-12-30", 33],
+        ["Luanda","2018-12-28", 32],
+        ["Anton","2018-11-30", 6]
+      ]
+    columns:
+      - id: Name
+      - id: vom
+        type: DATUM
+      - id: Wert
+        type: Number
+pages:
+  - components:
+      - displayer:
+          lookup:
+            uuid: testdataset
