@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.*;
 
 
@@ -18,7 +19,7 @@ import jakarta.persistence.*;
  */
 @Entity
 @Table(name = "metrvalues")
-@NamedQueries({ @NamedQuery(name = "Metrvalues.findAll", query = "SELECT p FROM Metrvalues p") })
+@NamedQueries({ @NamedQuery(name = "Metrvalues.getAll", query = "SELECT m FROM Metrvalues m where pk.metrikid=?1") })
 public class Metrvalues implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -26,7 +27,8 @@ public class Metrvalues implements Serializable {
 	protected MetrvaluesPK pk;
  	@Basic(optional = false)
 	private BigDecimal value;
-	@JoinColumn(name = "metrikid", referencedColumnName = "metrikid", insertable = false, updatable = false)
+	@JsonbTransient
+	 @JoinColumn(name = "metrikid", referencedColumnName = "metrikid", insertable = false, updatable = false)
 	@ManyToOne(optional = false)
 	private Metriken metriken;
 //	@OneToOne(cascade = CascadeType.ALL, mappedBy = "pmanMetrvalues")

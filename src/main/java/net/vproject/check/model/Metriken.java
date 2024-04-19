@@ -103,7 +103,7 @@ public class Metriken implements Serializable {
 
 
 	public Metrik getMetrik() {
-		Metrik result = new Metrik(mname);
+		Metrik result = new Metrik(metrikid,mname);
 		for (Metrvalues oneValue : getMetrvaluesList())
 		{
 			LocalDateTime act= oneValue.getPk().getMeasuretime().toInstant()

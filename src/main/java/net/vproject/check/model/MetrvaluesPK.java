@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.Date;
 
 
+import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.*;
 
 
@@ -15,6 +16,7 @@ import jakarta.persistence.*;
 public class MetrvaluesPK implements Serializable {
 
 	@Basic(optional = false)
+	@JsonbTransient
 	private int metrikid;
 	@Basic(optional = false)
 	@Temporal(TemporalType.TIMESTAMP)

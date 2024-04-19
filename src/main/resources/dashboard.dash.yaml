@@ -1,25 +1,17 @@
 datasets:
   - uuid: dataset
-    url: /data
+    url: /metriken
+
+
+    columns:
+    - id: Metrik
+    - id: aktuell
+      type: DATUM
+    - id: Wert
+      type: Number
+
 pages:
   - components:
-      - settings:
-          type: LINECHART
-          general:
-            title: Data from generated Dataset
-          axis:
-            x:
-              labels_show: false
-          chart:
-            resizable: true
-            height: 450
-            grid:
-              x: false
-              y: false
-          refresh:
-            interval: 1
+      - displayer:
           lookup:
             uuid: dataset
-            sort:
-              - column: Column 0
-                sortOrder: ASCENDING

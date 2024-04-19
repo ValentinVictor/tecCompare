@@ -3,7 +3,7 @@ properties:
     sheet_id: 1XuyPTyrjMFXQ1ey6Bg9AEcrpwZ60CnLQVEs4-DEDrcc
 datasets:
     - uuid: sheet
-      url: https://docs.google.com/spreadsheets/d/${sheet_id}/gviz/tq?tqx=out:csv
+      url: file://c://vpfaff_tmp/data.csv
 pages:
     - components:
           - settings:

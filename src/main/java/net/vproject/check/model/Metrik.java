@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class Metrik {
+
+    private int id;
     private String mname;
     private LocalDateTime measuretime= LocalDateTime.MIN;
 
@@ -11,6 +13,16 @@ public class Metrik {
 
     public Metrik(String name)
     {
+        mname=name;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public Metrik(int mid , String name)
+    {
+        id = mid;
         mname=name;
     }
 

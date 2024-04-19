@@ -2,15 +2,22 @@ datasets:
   - uuid: testdataset
     content: >-
       [
-        ["William", "2018-12-30", 33],
-        ["Luanda","2018-12-28", 32],
-        ["Anton","2018-11-30", 6]
+        {
+         "date": "2024-02-01T00:00:00",
+         "name": "gewicht",
+         "value": 87.7
+        },
+        {
+        "date": "2020-05-27T00:00:00",
+        "name": "Umfang",
+        "value": 95
+        }
       ]
     columns:
-      - id: Name
-      - id: vom
+      - id: name
+      - id: date
         type: DATUM
-      - id: Wert
+      - id: value
         type: Number
 pages:
   - components:
