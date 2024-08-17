@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataset>
+    <METRIKEN METRIKID="1" MNAME="commcobase" MKEY="hoch" DESCR="" MGROUP="opentask"/>
+    <METRIKEN METRIKID="2" MNAME="commcobase" MKEY="normal" DESCR="" MGROUP="opentask"/>
+    <METRIKEN METRIKID="3" MNAME="commcobase" MKEY="niedrig" DESCR="" MGROUP="opentask"/>
+    <METRIKEN METRIKID="4" MNAME="common" MKEY="hoch" DESCR="" MGROUP="opentask"/>
+    <METRIKEN METRIKID="5" MNAME="common" MKEY="normal" DESCR="" MGROUP="opentask"/>
+    <METRIKEN METRIKID="6" MNAME="common" MKEY="niedrig" DESCR="" MGROUP="opentask"/>
+    <METRIKEN METRIKID="7" MNAME="udi" MKEY="hoch" DESCR="[NULL]" MGROUP="opentask"/>
+    <METRIKEN METRIKID="8" MNAME="udi" MKEY="normal" DESCR="[NULL]" MGROUP="opentask"/>
+    <METRIKEN METRIKID="9" MNAME="udi" MKEY="niedrig" DESCR="[NULL]" MGROUP="opentask"/>
+    <METRIKEN METRIKID="11" MNAME="all" MKEY="normal" DESCR="[NULL]" MGROUP="opentask"/>
+    <METRIKEN METRIKID="12" MNAME="all" MKEY="niedrig" DESCR="[NULL]" MGROUP="opentask"/>
+    <METRIKEN METRIKID="10" MNAME="all" MKEY="hoch" DESCR="[NULL]" MGROUP="opentask"/>
+    <METRIKEN METRIKID="16" MNAME="LUBW" MKEY="dbschema" DESCR="die aktuelle Version des DB-Schemas" MGROUP="versions"/>
+    <METRIKEN METRIKID="17" MNAME="LUBW" MKEY="pl" DESCR="Version Plausibilisierung" MGROUP="versions"/>
+    <METRIKEN METRIKID="15" MNAME="LUBW" MKEY="client" DESCR="Version des Clients" MGROUP="versions"/>
+    <METRIKEN METRIKID="13" MNAME="LUBW" MKEY="bug" DESCR="ab 09/22 Jira Service" MGROUP="jira"/>
+    <METRIKEN METRIKID="14" MNAME="LUESA" MKEY="bug" DESCR="ab 09/22 Jira Service" MGROUP="jira"/>
+</dataset>
