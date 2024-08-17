@@ -10,11 +10,14 @@ import jakarta.persistence.*;
 
 /**
  *
- * @author User
+ * @author vpfaff
  */
 @Entity
 @Table(name = "metriken")
-@NamedQueries({ @NamedQuery(name = "Metriken.findAll", query = "SELECT p FROM Metriken p") })
+@NamedQueries(
+		{ @NamedQuery(name = "Metriken.findAll", query = "SELECT p FROM Metriken p")/**,
+		  @NamedQuery(name = "Metriken.findAll", query = "SELECT metrikid,mname,mkey,descr FROM Metriken p")*/}
+)
 public class Metriken implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -31,21 +34,21 @@ public class Metriken implements Serializable {
 	public Metriken() {
 	}
 
-	public Metriken(Integer metrikid) {
-		this.metrikid = metrikid;
+	public Metriken(Integer id) {
+		metrikid = id;
 	}
 
-	public Metriken(Integer metrikid, String mname) {
-		this.metrikid = metrikid;
-		this.mname = mname;
+	public Metriken(Integer id, String name) {
+		metrikid = id;
+		mname = name;
 	}
 
 	public Integer getMetrikid() {
 		return metrikid;
 	}
 
-	public void setMetrikid(Integer metrikid) {
-		this.metrikid = metrikid;
+	public void setMetrikid(Integer id) {
+		metrikid = id;
 	}
 
 	public String getMname() {
