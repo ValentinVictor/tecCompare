@@ -1,6 +1,8 @@
--- postbank und mlp
-insert into metrvalues values(102,'2024-03-10',5280);
-insert into metrvalues values(103,'2024-03-10',4288);
+-- MLP,PB,Allianz,Eden
+INSERT INTO metrvalues VALUES(101, '2024-10-26 00:00:00.000', 9573.61);
+INSERT INTO metrvalues VALUES(102, '2024-10-26 00:00:00.000', 7583.28);
+INSERT INTO metrvalues VALUES(103, '2024-10-26 00:00:00.000', 25292.20);
+INSERT INTO metrvalues VALUES(106, '2024-10-26 00:00:00.000', 2437.09);
 
 CREATE TABLE metriken (
    metrikid int PRIMARY KEY NOT NULL,
@@ -34,3 +36,4 @@ CREATE TABLE metrcomment (
 ALTER TABLE metrvalues ADD CONSTRAINT metrvalues_fk1 FOREIGN KEY (metrikid) REFERENCES metriken(metrikid);
 ALTER TABLE metrgoals ADD CONSTRAINT metrgoals_fk1 FOREIGN KEY (metrikid) REFERENCES metriken(metrikid);
 ALTER TABLE metrcomment ADD CONSTRAINT metrcomment_fk FOREIGN KEY (metrikid,measuretime) REFERENCES metrvalues (metrikid,measuretime);
+

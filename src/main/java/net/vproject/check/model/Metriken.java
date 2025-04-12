@@ -18,6 +18,7 @@ import jakarta.persistence.*;
 		{ @NamedQuery(name = "Metriken.findAll", query = "SELECT p FROM Metriken p")/**,
 		  @NamedQuery(name = "Metriken.findAll", query = "SELECT metrikid,mname,mkey,descr FROM Metriken p")*/}
 )
+
 public class Metriken implements Serializable {
 
 	private static final long serialVersionUID = 1L;
