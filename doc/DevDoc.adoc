@@ -1,0 +1,6 @@
+# Entwicklerdokumentation
+
+Ursprünglich enthielt das Projekt noch die Template und die Dashboardkonfiguration.
+Mit dem Update auf Quarkus 3.34.1 und gradle 9 wurden diese entfernt, da sie nicht mehr einfach funktioniert haben.
+
+// The configuration class io.quarkiverse.dashbuilder.deployment.DashbuilderConfig must be an interface annotated with @ConfigRoot and @ConfigMapping

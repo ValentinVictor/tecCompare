@@ -29,6 +29,16 @@ public class Metriken implements Serializable {
 	private String mname;
 	private String mkey;
 	private String descr;
+	private Integer dezimal;
+	public Integer getDezimal() {
+		return dezimal;
+	}
+
+	public void setDezimal(Integer dezimal) {
+		this.dezimal = dezimal;
+	}
+
+
 	@OneToMany(cascade = CascadeType.ALL, mappedBy = "metriken")
 	private List<Metrvalues> metrvaluesList;
 
@@ -120,4 +130,5 @@ public class Metriken implements Serializable {
 		}
 		return result;
 	}
+
 }
