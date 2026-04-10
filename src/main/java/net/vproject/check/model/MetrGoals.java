@@ -19,7 +19,6 @@ public class MetrGoals implements Serializable {
     @Id
     @Basic(optional = false)
     private Integer metrikid;
-    @Temporal(TemporalType.TIMESTAMP)
     private Date measuretime;
     private BigDecimal value;
 }

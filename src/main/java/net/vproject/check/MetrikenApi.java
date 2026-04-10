@@ -2,6 +2,7 @@ package net.vproject.check;
 
 import java.util.*;
 import java.util.logging.Logger;
+import java.util.List;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -58,7 +59,7 @@ public class MetrikenApi {
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     @Path("/all")
-    @Operation(summary = "", description = "")
+    @Operation(summary = "liefert alle verfügbaren Metriken, ohne Werte", description = "")
     public Response all() {
         List<Metriken> entities = em.createNamedQuery("Metriken.findAll", Metriken.class).getResultList();
         metriken.addAll(entities);

@@ -1,0 +1,39 @@
+= KI-Änderungen
+:toc:
+
+== 2026-04-10 – Entfernung veralteter `@Temporal`-Annotationen
+
+=== Hintergrund
+Beim Start von Quarkus erschienen folgende Hibernate-Deprecation-Warnungen:
+
+----
+HHH90000033: Encountered use of deprecated annotation [interface jakarta.persistence.Temporal]
+  at net.vproject.check.model.MetrGoals.measuretime
+  at net.vproject.check.model.MetrvaluesPK.measuretime
+----
+
+`@Temporal` ist seit Hibernate 6 / Jakarta Persistence 3 veraltet, da moderne Java-Zeittypen
+(`java.time.*`) von Hibernate nativ gemappt werden und kein explizites Typ-Hint mehr benötigen.
+Bei Verwendung von `java.util.Date` erkennt Hibernate den Typ ebenfalls automatisch.
+
+=== Geänderte Dateien
+
+|===
+| Datei | Feld | Änderung
+
+| `src/main/java/net/vproject/check/model/MetrGoals.java`
+| `measuretime`
+| `@Temporal(TemporalType.TIMESTAMP)` entfernt, Feldtyp `Date` beibehalten
+
+| `src/main/java/net/vproject/check/model/MetrvaluesPK.java`
+| `measuretime`
+| `@Temporal(TemporalType.TIMESTAMP)` entfernt, Feldtyp `Date` beibehalten
+|===
+
+=== Auswirkung
+Keine funktionale Änderung. Hibernate leitet das Timestamp-Mapping weiterhin automatisch
+aus dem Feldtyp `java.util.Date` ab. Die Warnungen `HHH90000033` entfallen.
+
+=== Validierung
+* Workspace-Suche nach `@Temporal` liefert keine Treffer mehr.
+* `gradlew test` → `BUILD SUCCESSFUL` (keine Kompilier- oder Testfehler).

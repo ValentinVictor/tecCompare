@@ -19,7 +19,6 @@ public class MetrvaluesPK implements Serializable {
 	@JsonbTransient
 	private int metrikid;
 	@Basic(optional = false)
-	@Temporal(TemporalType.TIMESTAMP)
 	private Date measuretime;
 
 	public MetrvaluesPK() {
