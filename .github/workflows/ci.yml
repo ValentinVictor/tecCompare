@@ -1,0 +1,12 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-openapi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check OpenAPI exists
+        run: test -f openapi/metriken.yaml

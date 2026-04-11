@@ -1,0 +1,246 @@
+openapi: 3.1.0
+info:
+  title: Metriken API
+  version: 0.2.0
+  description: General metrics service for technology comparison baselines
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: Metrics
+    description: Metric definitions and datapoints
+  - name: Health
+    description: Service health endpoints
+components:
+  schemas:
+    Metric:
+      type: object
+      required: [metricId, metricKey, metricName, metricType]
+      properties:
+        metricId:
+          type: string
+          format: uuid
+        metricKey:
+          type: string
+        metricName:
+          type: string
+        metricType:
+          type: string
+          enum: [COUNTER, GAUGE, TIMER, HISTOGRAM]
+        unit:
+          type: string
+        description:
+          type: string
+        tags:
+          type: object
+          additionalProperties:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+    MetricCreateRequest:
+      type: object
+      required: [metricKey, metricName, metricType]
+      properties:
+        metricKey:
+          type: string
+        metricName:
+          type: string
+        metricType:
+          type: string
+          enum: [COUNTER, GAUGE, TIMER, HISTOGRAM]
+        unit:
+          type: string
+        description:
+          type: string
+        tags:
+          type: object
+          additionalProperties:
+            type: string
+    Datapoint:
+      type: object
+      required: [timestamp, value]
+      properties:
+        datapointId:
+          type: string
+          format: uuid
+        timestamp:
+          type: string
+          format: date-time
+        value:
+          type: number
+          format: double
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+    DatapointCreateRequest:
+      type: object
+      required: [timestamp, value]
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        value:
+          type: number
+          format: double
+        dimensions:
+          type: object
+          additionalProperties:
+            type: string
+    HealthStatus:
+      type: object
+      required: [status, service, timestamp]
+      properties:
+        status:
+          type: string
+          enum: [UP, DOWN]
+        service:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Get service health
+      operationId: getHealth
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /metrics:
+    get:
+      tags: [Metrics]
+      summary: List metrics
+      operationId: getMetrics
+      parameters:
+        - in: query
+          name: metricType
+          required: false
+          schema:
+            type: string
+            enum: [COUNTER, GAUGE, TIMER, HISTOGRAM]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Metric"
+    post:
+      tags: [Metrics]
+      summary: Create metric
+      operationId: createMetric
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MetricCreateRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Metric"
+  /metrics/{metricId}:
+    get:
+      tags: [Metrics]
+      summary: Get metric by id
+      operationId: getMetricById
+      parameters:
+        - in: path
+          name: metricId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Metric"
+        "404":
+          description: Not found
+    delete:
+      tags: [Metrics]
+      summary: Delete metric by id
+      operationId: deleteMetricById
+      parameters:
+        - in: path
+          name: metricId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+  /metrics/{metricId}/datapoints:
+    get:
+      tags: [Metrics]
+      summary: List datapoints for a metric
+      operationId: getDatapoints
+      parameters:
+        - in: path
+          name: metricId
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: query
+          name: from
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: to
+          required: false
+          schema:
+            type: string
+            format: date-time
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Datapoint"
+    post:
+      tags: [Metrics]
+      summary: Add datapoint to a metric
+      operationId: createDatapoint
+      parameters:
+        - in: path
+          name: metricId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DatapointCreateRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Datapoint"

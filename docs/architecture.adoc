@@ -1,0 +1,30 @@
+= Metriken – Architekturübersicht
+:toc:
+:toclevels: 3
+
+== Ziel
+
+Dieses Projekt dient als Ausgangspunkt für einen Technologievergleich für einen generischen Metriken-Service.
+
+== Zentrale Architekturidee
+
+Eine OpenAPI-Spezifikation in `openapi/metriken.yaml` definiert die fachliche und technische Schnittstelle.
+Darauf basieren:
+
+* Referenzserver in Quarkus
+* Reimplementierungen in Ktor und Go
+* Clients in Angular, React, React Native und Kotlin Multiplatform
+* Benchmark- und Vergleichsartefakte
+
+== Geplante Repo-Aufteilung
+
+Siehe `project-manifest.json` und `TODO_BY_REPO.md`.
+
+== Canonical Demo Flow
+
+. Metric anlegen
+. Metrics auflisten
+. Metric per ID laden
+. Datapoint anlegen
+. Datapoints per Zeitraum laden
+. Metric löschen

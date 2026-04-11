@@ -1,0 +1,61 @@
+= Technologievergleich Metriken
+:toc:
+
+== Vergleichskriterien
+
+* Implementierungsaufwand
+* Build- und Entwicklungsfluss
+* Testbarkeit
+* API-Konformität
+* Laufzeitverhalten
+* Wartbarkeit
+* Erweiterbarkeit
+
+== Platzhalter für Ergebnisse
+
+[cols="1,1,1,1,1"]
+|===
+| Technologie | Status | API konform | Bemerkungen | Nächste Schritte
+
+| Quarkus
+| offen
+| offen
+| Referenzimplementierung
+| Quarkus-Code einspielen
+
+| Ktor
+| offen
+| offen
+| Stub generieren
+| Persistence entscheiden
+
+| Go
+| offen
+| offen
+| Serverstruktur anlegen
+| Router/DB wählen
+
+| Angular
+| offen
+| offen
+| Client generieren
+| Demo-UI bauen
+
+| React
+| offen
+| offen
+| Client generieren
+| Demo-Flow bauen
+
+| React Native
+| offen
+| offen
+| Client generieren
+| Demo-Screens bauen
+
+| KMP
+| offen
+| offen
+| Client generieren
+| Targets wählen
+|===

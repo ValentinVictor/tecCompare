@@ -1,14 +1,32 @@
-# vib server (Metriken)
+# metriken
 
-Serverprojekt zum Auslesen der check-Datenbank.
+Generische Ausgangsstruktur für einen Technologievergleich rund um einen Metriken-Service.
 
-urprünglich als Prototyp des vib-Servers gedacht.
+## Ziel
+Dieses Verzeichnis ist als **Staging-Struktur** gedacht. Daraus können später einzelne Git-Repositories erzeugt werden:
 
-beinhaltet auch die Quarkus-Dashboardvariante  ([guide](https://quarkiverse.github.io/quarkiverse-docs/quarkus-dashbuilder/dev/index.html)).
+- `metriken-openapi`
+- `metriken-server-quarkus`
+- `metriken-server-ktor`
+- `metriken-server-go`
+- `metriken-client-angular`
+- `metriken-client-react`
+- `metriken-client-react-native`
+- `metriken-client-kmp`
+- `metriken-benchmark`
 
-## next steps :
+## Sofortstart
+1. `scripts/bootstrap.sh`
+2. Quarkus-Service nach `server/quarkus` kopieren
+3. `AI_CONTEXT.md`, `CODEX_HANDOVER.md`, `TODO_BY_REPO.md` lesen
+4. OpenAPI in `openapi/metriken.yaml` prüfen
+5. Bei Bedarf `scripts/split-to-repos.sh` verwenden
 
-* mein googlesheet :
-url: https://docs.google.com/spreadsheets/d/1PiD6x8fyL1fDIY6CZeh-jgt86Kgl1kvXzqrc9F7W_n0/gviz/tq?tqx=out:csv
-* put metrik value
-* use of goals and comments
+## Für Coding-Agenten
+Die wichtigsten Dateien für den Einstieg:
+- `AGENT_START_PROMPT.md`
+- `AI_CONTEXT.md`
+- `CODEX_HANDOVER.md`
+- `Codex-first-task-list.md`
+- `TODO_BY_REPO.md`
+- `project-manifest.json`

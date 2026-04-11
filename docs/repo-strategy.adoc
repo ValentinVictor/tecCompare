@@ -1,0 +1,26 @@
+= Repo-Strategie
+:toc:
+
+== Grundidee
+
+Die Inhalte dieses Archivs sind als Zwischenstruktur gedacht.
+Später sollen daraus einzelne Git-Repositories entstehen.
+
+== Vorteile
+
+* unabhängige CI je Technologie
+* klare Verantwortlichkeiten
+* saubere Vergleichbarkeit
+* weniger Build-Kopplung
+
+== Ziel-Repositories
+
+* metriken-openapi
+* metriken-server-quarkus
+* metriken-server-ktor
+* metriken-server-go
+* metriken-client-angular
+* metriken-client-react
+* metriken-client-react-native
+* metriken-client-kmp
+* metriken-benchmark

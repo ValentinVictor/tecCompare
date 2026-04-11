@@ -1,0 +1,51 @@
+{
+  "project_name": "metriken",
+  "version": "0.3.0-staging",
+  "purpose": "technology comparison around a generic metrics service",
+  "contract_file": "openapi/metriken.yaml",
+  "staging_structure": true,
+  "planned_repositories": [
+    "metriken-openapi",
+    "metriken-server-quarkus",
+    "metriken-server-ktor",
+    "metriken-server-go",
+    "metriken-client-angular",
+    "metriken-client-react",
+    "metriken-client-react-native",
+    "metriken-client-kmp",
+    "metriken-benchmark"
+  ],
+  "primary_reference_implementation": "server/quarkus",
+  "comparison_targets": {
+    "clients": [
+      "angular",
+      "react",
+      "react-native",
+      "kmp"
+    ],
+    "servers": [
+      "quarkus",
+      "ktor",
+      "go"
+    ]
+  },
+  "canonical_demo_flow": [
+    "create metric",
+    "list metrics",
+    "get metric",
+    "add datapoint",
+    "list datapoints by time range",
+    "delete metric"
+  ],
+  "agent_entrypoints": [
+    "AI_CONTEXT.md",
+    "CODEX_HANDOVER.md",
+    "TODO_BY_REPO.md",
+    "openapi/metriken.yaml"
+  ],
+  "notes": [
+    "quarkus service will be inserted later by the user",
+    "generator scripts are templates and may require local tool installation",
+    "ci templates are intentionally generic"
+  ]
+}
