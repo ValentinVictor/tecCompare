@@ -1,4 +1,5 @@
-# metriken
+# Metriken
+_Status :_ **develop** &emsp; _vom :_ 11.04.26 &emsp; _version :_ **n.n** (12.04.26) &emsp; [GitHub](https://github.com/ValentinVictor/tecCompare) vv &emsp; &emsp; _to :_ SLDC
 
 Generische Ausgangsstruktur für einen Technologievergleich rund um einen Metriken-Service.
 
@@ -30,3 +31,14 @@ Die wichtigsten Dateien für den Einstieg:
 - `Codex-first-task-list.md`
 - `TODO_BY_REPO.md`
 - `project-manifest.json`
+
+old one
+Technologievergleich
+Anhand einer API und einer Datenbank (und einem Schema) soll ein Vergleich verschiedener Technologien durchgeführt werden
+einen Client auf Basis Angular
+einen Client auf Basis von KMP
+einen Client auf Basis von React / React native
+
+und eine Reimplementierung
+mit ktor
+mit GO

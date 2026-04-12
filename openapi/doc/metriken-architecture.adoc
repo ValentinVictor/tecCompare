@@ -1,0 +1,137 @@
+= AMC LogServices – Architekturübersicht
+Volker Pfaff
+:toc:
+:toclevels: 3
+:doctype: book
+
+== Einleitung
+
+Dieses Dokument beschreibt die Architektur eines Metrik-Services, die als Grundlage
+für einen Technologietest und -vergleich dient. Die zentrale Idee ist, dass eine
+einheitliche OpenAPI-Spezifikation die gemeinsam genutzte Sprache zwischen
+unterschiedlichen Backend-Implementierungen (Quarkus, Ktor, Go) und verschiedenen
+Client-Technologien (Angular, React, React Native, Kotlin Multiplatform) bildet.
+
+== Domänenmodell
+
+Die zentrale Domäne der Anwendung ist das Sammeln und zur Verfügung stellen von Metriken. Die
+OpenAPI-Spezifikation definiert die folgenden Hauptobjekte:
+
+=== Metriken
+
+// tbd Beschreibung der metriken, db-modell, API
+
+== REST-Schnittstellen
+
+Die API stellt drei Haupt-Endpunkte zur Verfügung:
+
+* `GET /logbook/logbook` – Liste von `LogBook`-Einträgen
+* `GET /logbook/logconfigs` – Liste der gespeicherten `LogConfig`-Konfigurationen
+* `GET /logbook/messages` – vereinfachte Liste von `LogMessage`-Einträgen
+
+Alle Endpunkte nutzen JSON als Austauschformat und sind in der OpenAPI-Spezifikation
+(version 0.8.1) beschrieben.
+
+== Zielarchitektur für den Technologietest
+
+Die Zielarchitektur besteht aus:
+
+* einer zentralen OpenAPI-Spezifikation (Single Source of Truth)
+* mehreren Backend-Implementierungen:
+** Quarkus (bestehender Service, Referenz)
+** Ktor (Kotlin-basierte Alternative)
+** Go (leichtgewichtige Alternative, z. B. mit Gin oder Fiber)
+* mehreren Client-Implementierungen:
+** Angular Web-Client
+** React Web-Client
+** React Native Mobile-Client
+** KMP-Client (Kotlin Multiplatform; z. B. Desktop/Mobile)
+
+Die Clients nutzen generierte API-Clients auf Basis der OpenAPI-Spezifikation.
+So wird sichergestellt, dass alle Technologien dieselben Datenstrukturen und
+Endpunkte verwenden.
+
+== Architekturdiagramm
+
+Das folgende Diagramm zeigt die Komponentenübersicht und die Rolle der
+OpenAPI-Spezifikation.
+
+[plantuml, metriken-architecture, png]
+----
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam componentStyle rectangle
+skinparam rectangle {
+  BorderColor #333333
+  RoundCorner 10
+}
+skinparam ArrowColor #555555
+skinparam defaultTextAlignment center
+
+skinparam class {
+  BackgroundColor<<client>> #D0E6FF
+  BackgroundColor<<server>> #FFE6CC
+  BackgroundColor<<spec>>   #E6FFCC
+}
+
+title AMC LogServices – Architekturübersicht
+
+rectangle "OpenAPI\nMetriken" <<spec>> as OpenAPI
+
+rectangle "Backend-Layer" {
+  component "Quarkus\n(Metriken API)" <<server>> as Quarkus
+  component "Ktor\n(Metriken API)" <<server>> as Ktor
+  component "Go\n(Metriken API)" <<server>> as GoServer
+}
+
+rectangle "Client-Layer" {
+  component "Angular\nWeb UI" <<client>> as Angular
+  component "React\nWeb UI" <<client>> as ReactWeb
+  component "React Native\nMobile UI" <<client>> as ReactNative
+  component "KMP Client\n(Desktop/Mobile)" <<client>> as KMPClient
+}
+
+OpenAPI -[hidden]- Quarkus
+OpenAPI -[hidden]- Ktor
+OpenAPI -[hidden]- GoServer
+OpenAPI -[hidden]- Angular
+OpenAPI -[hidden]- ReactWeb
+OpenAPI -[hidden]- ReactNative
+OpenAPI -[hidden]- KMPClient
+
+OpenAPI --> Quarkus : Implementiert\n/ beschreibt API
+OpenAPI --> Ktor : Implementiert\n/ beschreibt API
+OpenAPI --> GoServer : Implementiert\n/ beschreibt API
+
+Angular --> OpenAPI : nutzt generierten\nTS-Client
+ReactWeb --> OpenAPI : nutzt generierten\nTS-Client
+ReactNative --> OpenAPI : nutzt generierten\nTS-Client
+KMPClient --> OpenAPI : nutzt generierten\nKMP-Client
+
+Angular --> Quarkus : HTTP/JSON
+ReactWeb --> Quarkus : HTTP/JSON
+ReactNative --> Quarkus : HTTP/JSON
+KMPClient --> Quarkus : HTTP/JSON
+
+Angular --> Ktor : HTTP/JSON
+ReactWeb --> GoServer : HTTP/JSON
+
+@enduml
+----
+
+== Technologietests und Vergleichskriterien
+
+Für den späteren Vergleich können unter anderem folgende Kriterien betrachtet werden:
+
+* Implementierungsaufwand (Backend/Client)
+* Codeumfang und -komplexität
+* Performance (Antwortzeiten, Throughput)
+* Ressourcenverbrauch (CPU, RAM)
+* Developer Experience (Tooling, Debugging, Build-Zeiten)
+* Testbarkeit (Unit-, Integrations- und Contract-Tests)
+
+Die OpenAPI-Spezifikation bildet dabei die Grundlage für:
+ 
+* automatische Client-Generierung (Angular, React, React Native, KMP)
+* serverseitige Stubs (Ktor, Go)
+* Contract-Tests und API-Dokumentation
